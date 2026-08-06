@@ -18,6 +18,9 @@ export class UsuarioModel {
     @Column({ name: "url_foto"})
     urlFoto:string
 
+    @Column()
+    ativo: boolean
+
     @CreateDateColumn({name: "dt_cadastro"})
-    dataCadastro:string
+    dataCadastro: Date
 }
