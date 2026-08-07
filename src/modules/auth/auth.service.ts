@@ -3,12 +3,14 @@ import { UsuarioService } from '../usuario/usuario.service';
 import { RegistarRequestDto } from './dto/registrar_request.dto';
 import bcrypt from 'bcrypt'
 import { LogarRequestDto } from './dto/logar_request.dto';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
 
     constructor(
-        private readonly usuarioService: UsuarioService
+        private readonly usuarioService: UsuarioService,
+        private readonly jwtService: JwtService
     ){}
 
     async registrarUsuario(request: RegistarRequestDto): Promise<void> {
@@ -25,7 +27,11 @@ export class AuthService {
         if(!validarSenha) 
             throw new BadRequestException("Usuario ou senha invalida")
         
-        return {token: "fsdafjçasjçfuprewupupvzxv"}
+        const token = await this.jwtService.signAsync({
+            sub: usuario.id
+        })
+
+        return { token }
     }
 }
 
