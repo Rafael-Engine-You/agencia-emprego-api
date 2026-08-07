@@ -11,7 +11,7 @@ export class AuthController {
 
     @Post("/registrar")
     async registrar(@Body() request: RegistarRequestDto):Promise<void> {
-        await this.usuarioService.addUsuario(request)
+        
     }
 
     @Post("/logar")
