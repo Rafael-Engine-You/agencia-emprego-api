@@ -3,16 +3,18 @@ import { Repository } from 'typeorm';
 import { UsuarioModel } from './usuario.model';
 import { RegistarRequestDto } from '../auth/dto/registrar_request.dto';
 import bcrypt from 'bcrypt'
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class UsuarioService {
     constructor(
+        @InjectRepository(UsuarioModel)
         private readonly usuarioRepository: Repository<UsuarioModel>
     ){}
 
     async addUsuario(request: RegistarRequestDto): Promise<void> {
         const usuario = await this.buscarUsuarioPorEmail(request.email)
-        
+
         if(usuario) 
             throw new BadRequestException("Usuário ja cadastrado no sistema")    
         

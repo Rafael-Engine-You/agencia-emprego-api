@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/
 import { UsuarioService } from '../usuario/usuario.service';
 import { RegistarRequestDto } from './dto/registrar_request.dto';
 import bcrypt from 'bcrypt'
+import { LogarRequestDto } from './dto/logar_request.dto';
 
 @Injectable()
 export class AuthService {
@@ -14,7 +15,7 @@ export class AuthService {
         await this.usuarioService.addUsuario(request)
     }
 
-    async authenticarUsuario(data: {email: string, senha: string})
+    async authenticarUsuario(data: LogarRequestDto)
     : Promise<{token: string}>{
         const usuario = await this.usuarioService
                 .buscarUsuarioPorEmail(data.email)
